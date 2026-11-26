@@ -1,5 +1,5 @@
 {
-  "name": "@antonsoloviev/grama",
+  "name": "@anthonymercer/grama",
   "version": "0.1.0",
   "private": true,
   "description": "Change a starting note, lower one string, and read the Sanskrit behind the two gramas.",
