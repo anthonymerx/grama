@@ -31,7 +31,7 @@
     "format": "biome check --write .",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.worker.json",
     "test": "node --import tsx --test tests/*.test.ts",
-    "check": "npm run lint && npm run typecheck && npm test && npm run build",
+    "check": "npm run kit:check && npm run lint && npm run typecheck && npm test && npm run build",
     "verify:oracle": "node --import tsx scripts/model-cases.ts | python3 scripts/model-oracle.py",
     "test:browser": "node scripts/browser-review.mjs",
     "verify:family": "node --import tsx scripts/family-cases.ts | python3 scripts/family-oracle.py",
@@ -50,7 +50,9 @@
     "test:record-open": "node scripts/record-open-browser.mjs",
     "verify:attachment-audio": "python3 scripts/attachment-audio-oracle.py",
     "test:shared-network": "node scripts/shared-bandwidth-audit.mjs",
-    "test:startup": "node scripts/startup-browser.mjs"
+    "test:startup": "node scripts/startup-browser.mjs",
+    "kit:check": "node src/kit/kit-check.mjs",
+    "test:kit": "node src/kit/kit-browser-check.mjs index.html tuning.html"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",

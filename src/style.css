@@ -20,18 +20,69 @@
   src: url("/fonts/NotoSerifDevanagari.ttf") format("truetype");
   font-display: swap;
 }
-:root {
-  font-family: GramaSans, Arial, sans-serif;
-  color: #173d50;
-  background: #fff;
-  font-synthesis: none;
-  font-size: 18px;
-  line-height: 1.6;
-  --ink: #173d50;
+/* Colours are workshop-kit tokens (src/kit/tokens.css), set here for Grāma's two themes. */
+:root,
+[data-theme="light"] {
+  --kit-ground: #ffffff;
+  --kit-surface: #edf4f7;
+  --kit-ink: #173d50;
+  --kit-muted: #4f6672;
+  --kit-rule: #a7bdc8;
+  --kit-accent: #176477;
+  --kit-accent-ink: #ffffff;
+  --kit-positive: #176477;
+  --kit-warning: #843e77;
+  --kit-focus: #843e77;
+  --ink: var(--kit-ink);
   --ocean: #176477;
   --plum: #843e77;
-  --pale: #edf4f7;
-  --rule: #a7bdc8;
+  --pale: var(--kit-surface);
+  --rule: var(--kit-rule);
+  --paper: var(--kit-ground);
+  --plum-wash: #faf4f9;
+  --plum-wash-strong: #f5edf4;
+  --hover: #ddebf0;
+  --instrument: #173d50;
+  --fig-plum-wash: #eee0eb;
+  --fig-pale: #e2eef2;
+  --fig-rule-soft: #c9d9df;
+  --fig-plot: #e6e9e9;
+  --fig-region: #bddbd6;
+}
+/* Night rāga: the same inks lifted for a dark ground. Screen only, so printing stays on paper. */
+@media screen {
+  [data-theme="dark"] {
+    --kit-ground: #0f1a21;
+    --kit-surface: #142430;
+    --kit-ink: #e2edf1;
+    --kit-muted: #a3b8c1;
+    --kit-rule: #34505d;
+    --kit-accent: #63c3d6;
+    --kit-accent-ink: #0f1a21;
+    --kit-positive: #63c3d6;
+    --kit-warning: #d993c8;
+    --kit-focus: #d993c8;
+    --ocean: #63c3d6;
+    --plum: #d993c8;
+    --plum-wash: #2a1c29;
+    --plum-wash-strong: #2a1c29;
+    --hover: #1b3440;
+    --instrument: #08121a;
+    --fig-plum-wash: #3a2537;
+    --fig-pale: #183039;
+    --fig-rule-soft: #2c4552;
+    --fig-plot: #17262e;
+    --fig-region: #1d4040;
+  }
+}
+:root {
+  --kit-root-size: 18px;
+  --kit-font-ui: GramaSans, Arial, sans-serif;
+  font-family: GramaSans, Arial, sans-serif;
+  color: var(--kit-ink);
+  background: var(--kit-ground);
+  font-synthesis: none;
+  line-height: 1.6;
 }
 * {
   box-sizing: border-box;
@@ -56,7 +107,7 @@ button {
   cursor: pointer;
   border: 1px solid var(--ocean);
   border-radius: 5px;
-  background: #fff;
+  background: var(--paper);
   padding: 9px 16px;
   line-height: 1.4;
   min-height: 44px;
@@ -73,7 +124,7 @@ input[type="number"],
 input[type="text"] {
   border: 1px solid var(--rule);
   border-radius: 4px;
-  background: white;
+  background: var(--paper);
   max-width: 100%;
   padding: 9px 12px;
   min-height: 44px;
@@ -109,10 +160,10 @@ h1 {
   font-size: clamp(35px, 4.1vw, 56px);
 }
 h2 {
-  font-size: 32px;
+  font-size: calc(32px * var(--kit-text-scale));
 }
 h3 {
-  font-size: 25px;
+  font-size: calc(25px * var(--kit-text-scale));
 }
 main,
 .mast,
@@ -129,7 +180,7 @@ footer {
   padding-bottom: 22px;
 }
 .brand {
-  font-size: 27px;
+  font-size: calc(27px * var(--kit-text-scale));
   font-weight: 600;
   letter-spacing: -0.04em;
   text-decoration: none;
@@ -143,7 +194,7 @@ footer {
 nav {
   display: flex;
   gap: 24px;
-  font-size: 16px;
+  font-size: calc(16px * var(--kit-text-scale));
 }
 nav a {
   text-decoration: none;
@@ -152,7 +203,7 @@ nav a {
   position: absolute;
   top: -100px;
   left: 16px;
-  background: white;
+  background: var(--paper);
   padding: 12px;
   z-index: 2;
 }
@@ -167,7 +218,7 @@ nav a {
   align-items: start;
 }
 .opening p {
-  font-size: 19px;
+  font-size: calc(19px * var(--kit-text-scale));
 }
 .opening h1 {
   margin: 0;
@@ -228,7 +279,7 @@ fieldset label {
 }
 .order {
   padding: 10px 0;
-  font-size: 17px;
+  font-size: calc(17px * var(--kit-text-scale));
 }
 .bench-figure {
   background: var(--pale);
@@ -242,7 +293,7 @@ fieldset label {
   height: auto;
 }
 .figure-caption {
-  font-size: 14px;
+  font-size: calc(14px * var(--kit-text-scale));
   margin: 12px 0 0;
   max-width: 90ch;
 }
@@ -253,16 +304,16 @@ fieldset label {
 }
 .listening button:first-child {
   background: var(--ocean);
-  color: white;
+  color: var(--kit-accent-ink);
 }
 #sound-status {
   width: 100%;
-  font-size: 14px;
+  font-size: calc(14px * var(--kit-text-scale));
   margin: 2px 0 0;
   min-height: 24px;
 }
 .lesson-result {
-  font-size: 19px;
+  font-size: calc(19px * var(--kit-text-scale));
   padding: 20px 0 4px;
   max-width: 78ch;
 }
@@ -270,7 +321,7 @@ fieldset label {
   color: var(--plum);
 }
 .key-fact {
-  font-size: 22px;
+  font-size: calc(22px * var(--kit-text-scale));
   line-height: 1.5;
   max-width: 58ch;
 }
@@ -282,7 +333,7 @@ fieldset label {
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 16px;
+  font-size: calc(16px * var(--kit-text-scale));
   min-width: 660px;
 }
 caption {
@@ -307,7 +358,7 @@ tbody th {
 }
 .pa {
   color: var(--plum);
-  background: #faf4f9;
+  background: var(--plum-wash);
 }
 .pa td,
 .pa th {
@@ -319,7 +370,7 @@ details {
 }
 summary {
   cursor: pointer;
-  font-size: 18px;
+  font-size: calc(18px * var(--kit-text-scale));
   color: var(--ocean);
   padding: 10px 0;
 }
@@ -337,7 +388,7 @@ details[open] summary {
   gap: 56px;
 }
 .reference {
-  font-size: 14px;
+  font-size: calc(14px * var(--kit-text-scale));
 }
 [lang="sa"] {
   font-family: GramaDeva, serif;
@@ -357,11 +408,11 @@ details[open] summary {
   margin: 20px 0;
 }
 .translation {
-  font-size: 21px;
+  font-size: calc(21px * var(--kit-text-scale));
   line-height: 1.6;
 }
 .reading-note {
-  font-size: 16px;
+  font-size: calc(16px * var(--kit-text-scale));
 }
 .word-buttons {
   display: flex;
@@ -370,24 +421,24 @@ details[open] summary {
 }
 .word-buttons button {
   font-family: GramaSerif, serif;
-  font-size: 16px;
+  font-size: calc(16px * var(--kit-text-scale));
   padding: 7px 12px;
 }
 .word-buttons [aria-expanded="true"] {
-  color: white;
+  color: var(--kit-accent-ink);
   background: var(--ocean);
 }
 #word-note {
   background: var(--pale);
   padding: 15px;
   margin-top: 12px;
-  font-size: 16px;
+  font-size: calc(16px * var(--kit-text-scale));
 }
 #word-note p:last-child {
   margin: 0;
 }
 #word-note .deva {
-  font-size: 19px;
+  font-size: calc(19px * var(--kit-text-scale));
 }
 .source-view {
   background: var(--pale);
@@ -396,26 +447,26 @@ details[open] summary {
   align-self: start;
 }
 .source-view h3 {
-  font-size: 20px;
+  font-size: calc(20px * var(--kit-text-scale));
 }
 .source-view label {
-  font-size: 14px;
+  font-size: calc(14px * var(--kit-text-scale));
   display: block;
 }
 .source-view select {
   width: 100%;
   margin: 8px 0 16px;
-  font-size: 14px;
+  font-size: calc(14px * var(--kit-text-scale));
 }
 .source-view img {
   width: 100%;
   display: block;
-  background: white;
+  background: var(--paper);
   max-height: 700px;
   object-fit: contain;
 }
 .source-view p {
-  font-size: 14px;
+  font-size: calc(14px * var(--kit-text-scale));
   margin-top: 12px;
   margin-bottom: 0;
 }
@@ -427,7 +478,7 @@ details[open] summary {
 }
 #save-reading {
   background: var(--ocean);
-  color: white;
+  color: var(--kit-accent-ink);
 }
 .file-label {
   width: 100%;
@@ -438,23 +489,23 @@ details[open] summary {
 }
 input[type="file"] {
   max-width: 100%;
-  font-size: 16px;
+  font-size: calc(16px * var(--kit-text-scale));
 }
 #file-status {
-  font-size: 15px;
+  font-size: calc(15px * var(--kit-text-scale));
   overflow-wrap: anywhere;
 }
 footer {
   border-top: 1px solid var(--rule);
   padding-top: 24px;
   padding-bottom: 30px;
-  font-size: 14px;
+  font-size: calc(14px * var(--kit-text-scale));
 }
 footer p {
   max-width: none;
 }
 footer button {
-  font-size: 14px;
+  font-size: calc(14px * var(--kit-text-scale));
   margin-bottom: 14px;
 }
 [hidden] {
@@ -473,10 +524,10 @@ footer button {
   }
   nav {
     gap: 14px;
-    font-size: 14px;
+    font-size: calc(14px * var(--kit-text-scale));
   }
   .brand {
-    font-size: 24px;
+    font-size: calc(24px * var(--kit-text-scale));
   }
   .brand span {
     display: none;
@@ -488,7 +539,7 @@ footer button {
     padding-bottom: 30px;
   }
   .opening p {
-    font-size: 17px;
+    font-size: calc(17px * var(--kit-text-scale));
   }
   .section-intro {
     grid-template-columns: 1fr;
@@ -496,7 +547,7 @@ footer button {
     margin-bottom: 16px;
   }
   h2 {
-    font-size: 28px;
+    font-size: calc(28px * var(--kit-text-scale));
   }
   .controls {
     gap: 18px;
@@ -520,14 +571,14 @@ footer button {
     padding: 0 12px;
   }
   .listening button {
-    font-size: 16px;
+    font-size: calc(16px * var(--kit-text-scale));
     padding: 9px 12px;
   }
   .lesson-result {
-    font-size: 17px;
+    font-size: calc(17px * var(--kit-text-scale));
   }
   .key-fact {
-    font-size: 20px;
+    font-size: calc(20px * var(--kit-text-scale));
   }
   .reading-layout {
     grid-template-columns: 1fr;
@@ -540,23 +591,23 @@ footer button {
     padding: 34px 0;
   }
   .deva {
-    font-size: 21px;
+    font-size: calc(21px * var(--kit-text-scale));
   }
   .iast {
-    font-size: 18px;
+    font-size: calc(18px * var(--kit-text-scale));
   }
   .translation {
-    font-size: 19px;
+    font-size: calc(19px * var(--kit-text-scale));
   }
   .reading-note {
-    font-size: 16px;
+    font-size: calc(16px * var(--kit-text-scale));
   }
   .save-actions button {
-    font-size: 16px;
+    font-size: calc(16px * var(--kit-text-scale));
     max-width: 100%;
   }
   .order {
-    font-size: 15px;
+    font-size: calc(15px * var(--kit-text-scale));
   }
   .source-view img {
     max-height: 620px;
@@ -585,10 +636,10 @@ footer button {
     padding: 16px 0;
   }
   h1 {
-    font-size: 30px;
+    font-size: calc(30px * var(--kit-text-scale));
   }
   h2 {
-    font-size: 24px;
+    font-size: calc(24px * var(--kit-text-scale));
   }
   .opening,
   .section-intro,
@@ -603,7 +654,7 @@ footer button {
   }
   table {
     min-width: 0;
-    font-size: 10px;
+    font-size: calc(10px * var(--kit-text-scale));
   }
   .source-view {
     break-before: page;
@@ -632,4 +683,87 @@ section#comparison {
 #attachment-table {
   padding: 0;
   border: 0;
+}
+
+/* Workshop kit: the Officina mark and Settings in the masthead; related workshops and the shelf footer below. */
+.mast {
+  flex-wrap: wrap;
+  row-gap: 0.75rem;
+}
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+#kit-more {
+  padding-block: 0.5rem 1.5rem;
+}
+#kit-footer {
+  margin-top: 1rem;
+}
+
+/* Figures: the TypeScript draws them with literal colours, which saved files keep. On the page
+   these rules (CSS outranks SVG presentation attributes) let them follow the theme; the dark
+   instrument panel keeps its own colours. */
+svg:not(.instrument svg) [fill="#173d50"] {
+  fill: var(--ink);
+}
+svg:not(.instrument svg) [stroke="#173d50"] {
+  stroke: var(--ink);
+}
+svg:not(.instrument svg) [fill="#176477"] {
+  fill: var(--ocean);
+}
+svg:not(.instrument svg) [stroke="#176477"] {
+  stroke: var(--ocean);
+}
+svg:not(.instrument svg) [fill="#843e77"] {
+  fill: var(--plum);
+}
+svg:not(.instrument svg) [stroke="#843e77"] {
+  stroke: var(--plum);
+}
+svg:not(.instrument svg) [fill="#a7bdc8"] {
+  fill: var(--rule);
+}
+svg:not(.instrument svg) [stroke="#a7bdc8"] {
+  stroke: var(--rule);
+}
+svg:not(.instrument svg) [fill="#edf4f7"] {
+  fill: var(--pale);
+}
+svg:not(.instrument svg) [stroke="#edf4f7"] {
+  stroke: var(--pale);
+}
+svg:not(.instrument svg) [fill="#eee0eb"] {
+  fill: var(--fig-plum-wash);
+}
+svg:not(.instrument svg) [stroke="#eee0eb"] {
+  stroke: var(--fig-plum-wash);
+}
+svg:not(.instrument svg) [fill="#e2eef2"] {
+  fill: var(--fig-pale);
+}
+svg:not(.instrument svg) [stroke="#e2eef2"] {
+  stroke: var(--fig-pale);
+}
+svg:not(.instrument svg) [fill="#c9d9df"] {
+  fill: var(--fig-rule-soft);
+}
+svg:not(.instrument svg) [stroke="#c9d9df"] {
+  stroke: var(--fig-rule-soft);
+}
+svg:not(.instrument svg) [stroke="white"],
+svg:not(.instrument svg) [stroke="#fff"] {
+  stroke: var(--paper);
+}
+svg:not(.instrument svg) [fill="#e6e9e9"] {
+  fill: var(--fig-plot);
+}
+svg:not(.instrument svg) [fill="#bddbd6"] {
+  fill: var(--fig-region);
+}
+/* The figures carry an inline white background for saved files; on the page it follows the theme. */
+svg[style*="background:white"]:not(.instrument svg) {
+  background: var(--paper) !important;
 }

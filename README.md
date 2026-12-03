@@ -177,6 +177,14 @@ The two editions' differing verse numbers remain explicit.
 [Pitch rows](examples/grama-pitch-comparison.csv) ·
 [Listening WAV](examples/grama-modern-comparison.wav).
 
+## Settings
+
+Both pages have a Settings button: theme (System, Light, or a dark "night rāga"), text size, diagram label size,
+which of the Devanāgarī, the IAST transliteration and the English are shown, and motion. Choices are kept in this
+browser only and apply before the page is drawn; saved readings and figures keep their light colours. Settings and
+the shelf links come from the workshop kit shared by the Officina workshops, vendored in `src/kit/` under its own
+MIT licence (`src/kit/LICENSE`); `npm run kit:check` fails if that copy is edited by hand.
+
 ## Sources and limits
 
 The lesson reads chapter 28 of the _Nāṭyaśāstra_, attributed to Bharata. The

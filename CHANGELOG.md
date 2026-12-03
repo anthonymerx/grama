@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Settings on both pages (the shared workshop kit): Light, Dark ("night rāga") or System theme, text size, diagram
+  label size, Devanāgarī, IAST and English shown or hidden, and reduced motion, kept in this browser and applied
+  before the first paint. Figures follow the theme on the page; saved files keep their colours.
+- Link to Officina and to three related workshops, with one shared footer.
 - Keep controls unavailable until their handlers exist, preserving the first
   setup, edit and file-opening action after a cold arrival from the catalogue.
 

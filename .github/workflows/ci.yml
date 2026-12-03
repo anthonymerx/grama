@@ -17,6 +17,7 @@ jobs:
       - run: npm run check
       - run: npm run verify:oracle
       - run: npx playwright install --with-deps chromium firefox
+      - run: npm run test:kit
       - run: npm run test:browser -- /tmp/grama-browser-review
       - run: python3 scripts/wav-oracle.py /tmp/grama-browser-review/chromium-1440
       - run: node scripts/offline-failure.mjs /tmp/grama-offline-failure

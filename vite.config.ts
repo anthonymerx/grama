@@ -2,6 +2,8 @@ import { createHash } from "node:crypto";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { defineConfig } from "vite";
+import { workshopKit } from "./src/kit/vite";
+import { kitConfig } from "./src/kit.config";
 
 const base = "/grama/";
 
@@ -68,6 +70,7 @@ export default defineConfig(async ({ command }) => {
       ),
     },
     plugins: [
+      workshopKit(kitConfig),
       {
         name: "retained-source-manifest",
         resolveId(id: string) {

@@ -4,6 +4,8 @@ import { readingSave } from "./reading-save";
 import { recordOpen } from "./record-open";
 import { SourcePlate } from "./source-plate";
 import { activateControls } from "./startup";
+import "./kit/tokens.css";
+import "./kit/kit.css";
 import "./style.css";
 import manifest from "virtual:grama-sources";
 import { READINGS, WORDS } from "./content";
@@ -25,6 +27,9 @@ import { comparisonTable, countFigure, htmlEscape, pitchFigure } from "./figures
 import { comparisonJSON, download, illustratedReading } from "./files";
 import { offline } from "./offline";
 import { ListeningPlayer } from "./player";
+import { mountKit } from "./shelf-kit";
+
+mountKit();
 
 function element<T extends HTMLElement>(id: string): T {
   const node = document.getElementById(id);
@@ -97,7 +102,7 @@ function showPassage() {
   if (!r) return;
   passage.value = String(passageIndex);
   element("passage-text").innerHTML =
-    `<h3>${htmlEscape(r.title)}</h3><p class="reference">${htmlEscape(r.reference)}</p><p class="deva" lang="sa">${htmlEscape(r.deva)}</p><p class="iast" lang="sa-Latn">${htmlEscape(r.iast)}</p><p class="translation">${htmlEscape(r.english)}</p><p class="reading-note">${htmlEscape(r.note)}</p><div class="word-buttons" aria-label="Words in this passage">${r.words.map((w) => `<button type="button" data-word="${htmlEscape(w)}" aria-expanded="false" aria-controls="word-note" lang="sa-Latn">${htmlEscape(w)}</button>`).join("")}</div><div id="word-note" hidden></div>`;
+    `<h3>${htmlEscape(r.title)}</h3><p class="reference">${htmlEscape(r.reference)}</p><p class="deva" lang="sa" data-kit-layer="original">${htmlEscape(r.deva)}</p><p class="iast" lang="sa-Latn" data-kit-layer="transliteration">${htmlEscape(r.iast)}</p><p class="translation" data-kit-layer="translation">${htmlEscape(r.english)}</p><p class="reading-note">${htmlEscape(r.note)}</p><div class="word-buttons" aria-label="Words in this passage">${r.words.map((w) => `<button type="button" data-word="${htmlEscape(w)}" aria-expanded="false" aria-controls="word-note" lang="sa-Latn">${htmlEscape(w)}</button>`).join("")}</div><div id="word-note" hidden></div>`;
   showPage(`sources/${r.pages[0]}`);
 }
 function figures() {

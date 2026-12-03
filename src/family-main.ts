@@ -3,6 +3,8 @@ import { readingSave } from "./reading-save";
 import { recordOpen } from "./record-open";
 import { SourcePlate } from "./source-plate";
 import { activateControls } from "./startup";
+import "./kit/tokens.css";
+import "./kit/kit.css";
 import "./style.css";
 import "./family.css";
 import { READINGS, WORDS } from "./content";
@@ -31,6 +33,9 @@ import { htmlEscape } from "./figures";
 import { download } from "./files";
 import { offline } from "./offline";
 import { ListeningPlayer } from "./player";
+import { mountKit } from "./shelf-kit";
+
+mountKit();
 
 function element<T extends HTMLElement>(id: string): T {
   const node = document.getElementById(id);
@@ -221,7 +226,7 @@ const passages = READINGS.filter((r) => ["count", "lower"].includes(r.id));
 element("family-reading").innerHTML = passages
   .map(
     (r) =>
-      `<article><h3>${htmlEscape(r.title)}</h3><p class="reference">${htmlEscape(r.reference)}</p><p class="deva" lang="sa">${htmlEscape(r.deva)}</p><p class="iast" lang="sa-Latn">${htmlEscape(r.iast)}</p><p class="translation">${htmlEscape(r.english)}</p><p class="reading-note">${htmlEscape(r.note)}</p><details><summary>Read the words</summary><dl>${r.words
+      `<article><h3>${htmlEscape(r.title)}</h3><p class="reference">${htmlEscape(r.reference)}</p><p class="deva" lang="sa" data-kit-layer="original">${htmlEscape(r.deva)}</p><p class="iast" lang="sa-Latn" data-kit-layer="transliteration">${htmlEscape(r.iast)}</p><p class="translation" data-kit-layer="translation">${htmlEscape(r.english)}</p><p class="reading-note">${htmlEscape(r.note)}</p><details><summary>Read the words</summary><dl>${r.words
         .map((key) => {
           const word = WORDS[key];
           return word
