@@ -1,19 +1,19 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="UTF-8" /><script>(function (c, w) {var d = w.document.documentElement, s = null, has = Object.prototype.hasOwnProperty;try { s = JSON.parse(w.localStorage.getItem(c.k)); } catch (e) {}if (!s || typeof s !== "object" || Array.isArray(s)) s = {};function q(m) { try { return w.matchMedia(m).matches; } catch (e) { return false; } }function step(v) { return typeof v === "number" && v % 1 === 0 && v >= 0 && v < c.n ? v : c.s; }var theme = typeof s.theme === "string" && has.call(c.t, s.theme) ? s.theme : q("(prefers-color-scheme: dark)") ? "dark" : "light";var hidden = [], i, k, n;if (Array.isArray(s.hidden)) for (i = 0; i < c.a.length; i++) if (c.l.indexOf(c.a[i]) >= 0 && s.hidden.indexOf(c.a[i]) >= 0) hidden.push(c.a[i]);if (c.l.length && hidden.length >= c.l.length) hidden = [];var a = {"data-theme": theme,"data-scheme": c.t[theme],"data-motion": s.motion === "full" || s.motion === "reduced" ? s.motion : q("(prefers-reduced-motion: reduce)") ? "reduced" : "full","data-kit-text": String(step(s.text)),"data-kit-labels": String(step(s.labels)),"data-kit-hide": hidden.length ? hidden.join(" ") : null,"data-kit-typeface": c.f && s.typeface === "alternative" ? "alternative" : null};var o = s.options && typeof s.options === "object" && !Array.isArray(s.options) ? s.options : {};for (k in c.o) if (has.call(c.o, k)) a["data-opt-" + k] = String(c.o[k].indexOf(o[k]) >= 0 ? o[k] : c.d[k]);for (n in a) if (has.call(a, n)) { if (a[n] === null) d.removeAttribute(n); else d.setAttribute(n, a[n]); }})({"k":"officina:grama:settings:v1","t":{"light":"light","dark":"dark"},"a":["original","transliteration","translation"],"l":["original","transliteration","translation"],"f":false,"n":4,"s":1,"o":{},"d":{}}, window);</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Change a starting note, lower one string, and read the Sanskrit behind the two grāmas. An early Indian music learning bench with explicit modern pitch assumptions." />
     <meta name="theme-color" content="#173d50" />
     <title>Grāma — change one string</title>
     <link rel="icon" href="/grama/favicon.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="/grama/assets/main-C1msvT0D.js"></script>
-    <link rel="modulepreload" crossorigin href="/grama/assets/player-i7QwyW8v.js">
-    <link rel="stylesheet" crossorigin href="/grama/assets/player-B3uckT-V.css">
+    <script type="module" crossorigin src="/grama/assets/main-MR1CcBWr.js"></script>
+    <link rel="modulepreload" crossorigin href="/grama/assets/shelf-kit-DvuG-BBe.js">
+    <link rel="stylesheet" crossorigin href="/grama/assets/shelf-kit-CoxTR2Dr.css">
   </head>
   <body>
     <a class="skip" href="#bench">Skip to the bench</a>
-    <header class="mast"><a class="brand" href="./">Grāma <span lang="sa">ग्राम</span></a><nav aria-label="Main"><a href="#bench">Bench</a><a href="#reading">Sanskrit</a><a href="#attachment">Check the counts</a><a href="#save">Save</a></nav></header>
+    <header class="mast"><a class="brand" href="./">Grāma <span lang="sa">ग्राम</span></a><nav aria-label="Main"><a href="#bench">Bench</a><a href="#reading">Sanskrit</a><a href="#attachment">Check the counts</a><a href="#save">Save</a></nav><div class="header-tools"><div id="kit-mark"></div><div id="kit-settings"></div></div></header>
     <main>
       <section class="opening" aria-labelledby="title">
         <h1 id="title">Change the first note.<br />Then change one string.</h1>
@@ -66,7 +66,7 @@
         <p id="file-status" role="status">The saved reading works as a local file. The WAV is synthetic sine audio of Ma–Pa–Dha before and after lowering Pa.</p>
       </section>
     </main>
-    <footer><p id="offline-status" role="status">Checking the offline edition…</p><p><a href="https://github.com/antonsoo/grama">Source code</a> · <a href="https://antonsoo.github.io/officina/">More learning tools</a> · Code: PolyForm Noncommercial; source editions public domain; fonts OFL.</p></footer>
+    <footer><section id="kit-more"></section><p id="offline-status" role="status">Checking the offline edition…</p><p><a href="https://github.com/antonsoo/grama">Source code</a> · <a href="https://antonsoo.github.io/officina/">More learning tools</a> · Code: PolyForm Noncommercial; source editions public domain; fonts OFL.</p><section id="kit-footer"></section></footer>
     <noscript>This interactive bench needs JavaScript. The repository includes a complete script-free saved reading and full source scans.</noscript>
   </body>
 </html>
