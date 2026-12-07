@@ -22,7 +22,7 @@ for (const [name, type] of [
         }),
         page = await context.newPage();
       try {
-        await page.goto("https://antonsoo.github.io/officina/");
+        await page.goto("https://anthonymerx.github.io/officina/");
         await page.locator("#tool-search").fill("Bharata");
         const card = page.locator('[data-project="grama"]');
         await card.waitFor({ state: "visible" });
@@ -78,7 +78,7 @@ for (const [name, type] of [
             exact: true,
           })
           .waitFor();
-        const raw = `https://raw.githubusercontent.com/antonsoo/grama/${reviewRevision}/docs/audit.md`,
+        const raw = `https://raw.githubusercontent.com/anthonymerx/grama/${reviewRevision}/docs/audit.md`,
           body = Buffer.from(await (await page.request.get(raw)).body());
         assert.deepEqual(body, await readFile("docs/audit.md"));
         results.push({

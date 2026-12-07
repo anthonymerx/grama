@@ -18,8 +18,8 @@ export function mountKit(): void {
   mountMoreWorkshops(slot("kit-more"), shelf);
   mountFooter(slot("kit-footer"), shelf, {
     licence: "PolyForm Noncommercial 1.0.0",
-    repository: "https://github.com/antonsoo/grama",
-    sources: "https://github.com/antonsoo/grama#sources-and-limits",
+    repository: "https://github.com/anthonymerx/grama",
+    sources: "https://github.com/anthonymerx/grama#sources-and-limits",
     language: "Classical Sanskrit",
   });
 }

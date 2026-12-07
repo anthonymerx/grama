@@ -3,7 +3,7 @@
 Change a starting note, lower one string, and read the Sanskrit behind the two grāmas.
 
 [![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-176477)](LICENSE)
-[![Open the bench](https://img.shields.io/badge/open-the_bench-176477)](https://antonsoo.github.io/grama/)
+[![Open the bench](https://img.shields.io/badge/open-the_bench-176477)](https://anthonymerx.github.io/grama/)
 
 ![Two count arrangements: Pa moves while six other named notes stay fixed](docs/assets/bench.png)
 
@@ -13,8 +13,8 @@ lower Pa by one śruti. Its two adjacent interval groups exchange a count,
 from 4–3 to 3–4. Grāma lets you distinguish those actions, read their Sanskrit
 instructions, and inspect what the count twenty-two does and does not tell us.
 
-**[Open the bench](https://antonsoo.github.io/grama/)** ·
-[Source repository](https://github.com/antonsoo/grama) ·
+**[Open the bench](https://anthonymerx.github.io/grama/)** ·
+[Source repository](https://github.com/anthonymerx/grama) ·
 [Publication evidence](docs/publication.md).
 
 ## Try the bench
@@ -67,7 +67,7 @@ older comparisons still reopen. [Source, model and audit](docs/listening-audit.m
 
 ## Can you hear which tuning?
 
-The tuning bench has a **[Listening](https://antonsoo.github.io/grama/tuning.html#listening)** exercise. Set up two witnesses ten cents apart
+The tuning bench has a **[Listening](https://anthonymerx.github.io/grama/tuning.html#listening)** exercise. Set up two witnesses ten cents apart
 at lowered Pa, freeze them as A and B, then identify a concealed repeat X.
 Replays keep the same X. Reveal your answer to inspect the actual frequencies;
 try the unchanged-Ma control to hear a pair that produces identical samples.
@@ -92,7 +92,7 @@ The hosted exercise and the count-placement diagnostic are published;
 
 ## Build another tuning
 
-**[Twenty-two counts. Find another tuning.](https://antonsoo.github.io/grama/tuning.html)**
+**[Twenty-two counts. Find another tuning.](https://anthonymerx.github.io/grama/tuning.html)**
 opens the whole-gap experiment. Follow **Find another tuning** from the count
 bench, or run it locally at `http://127.0.0.1:4394/grama/tuning.html`.
 
@@ -234,7 +234,7 @@ local, public and CI verification remain separate claims.
 
 ## Contributing and license
 
-New versions are released under the [PolyForm Noncommercial License 1.0.0](LICENSE). It is free for any noncommercial purpose, including personal study, teaching and research, and for use by charities, schools, universities, research organizations and government institutions. Commercial use needs written permission from Anthony Mercer (anthony@praviel.com). Versions up to commit [`87073c6`](https://github.com/antonsoo/grama/tree/87073c6) (2026-11-01) were released under the MIT License, and copies of those versions keep it.
+New versions are released under the [PolyForm Noncommercial License 1.0.0](LICENSE). It is free for any noncommercial purpose, including personal study, teaching and research, and for use by charities, schools, universities, research organizations and government institutions. Commercial use needs written permission from Anthony Mercer (anthony@praviel.com). Versions up to commit [`87073c6`](https://github.com/anthonymerx/grama/tree/87073c6) (2026-11-01) were released under the MIT License, and copies of those versions keep it.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Code and new educational content are
 PolyForm Noncommercial, Copyright (c) 2026 Anthony Mercer. Printed source editions are public domain;
