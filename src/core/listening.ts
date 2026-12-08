@@ -75,7 +75,7 @@ export function pitchDifference(trial: ListeningTrial): number {
 }
 export function listeningCSV(results: readonly ListeningResult[]): string {
   const rows = [
-    "# Grama listening practice. Copyright (c) 2026 Anthony Mercer. PolyForm-Noncommercial-1.0.0.",
+    "# Grama listening practice. Copyright (c) 2026-2027 Anthony Mercer. PolyForm-Noncommercial-1.0.0.",
     "# Descriptive attempts only; no hearing threshold or ancient tuning is established. No unfinished trial is exported.",
     "trial,stimulus,Sa_hz,A_four_cents,A_two_cents,B_four_cents,B_two_cents,B_lock,B_ordered_gaps,B_Pa_lowers,X,answer,outcome,A_completed,B_completed,X_completed,max_pitch_difference_cents,record_origin",
   ];

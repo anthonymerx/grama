@@ -171,6 +171,7 @@ The two editions' differing verse numbers remain explicit.
   offline copy needs repair. Active saves show progress and can be cancelled.
 
 [Saved reading](examples/grama-illustrated-reading.html) ·
+[Reopen these settings](https://anthonymerx.github.io/grama/?attachment=leaving#g=sadja&s=0&m=ratios&hz=220) ·
 [Printable PDF](examples/grama-illustrated-reading.pdf) ·
 [Comparison JSON](examples/grama-comparison.json) ·
 [Count diagram](examples/grama-counts.svg) ·
@@ -237,6 +238,6 @@ local, public and CI verification remain separate claims.
 New versions are released under the [PolyForm Noncommercial License 1.0.0](LICENSE). It is free for any noncommercial purpose, including personal study, teaching and research, and for use by charities, schools, universities, research organizations and government institutions. Commercial use needs written permission from Anthony Mercer (anthony@praviel.com). Versions up to commit [`87073c6`](https://github.com/anthonymerx/grama/tree/87073c6) (2026-11-01) were released under the MIT License, and copies of those versions keep it.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Code and new educational content are
-PolyForm Noncommercial, Copyright (c) 2026 Anthony Mercer. Printed source editions are public domain;
+PolyForm Noncommercial, Copyright (c) 2026-2027 Anthony Mercer. Printed source editions are public domain;
 fonts are under their bundled OFL licenses. No telemetry or hosted runtime
 services are used.

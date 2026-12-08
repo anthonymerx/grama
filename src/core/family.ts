@@ -17,7 +17,7 @@ export const RATIO_GAPS: Gaps = { four: PURE_FOUR, two: cents(16 / 15) };
 export const EQUAL_GAPS: Gaps = { four: 4800 / 22, two: 2400 / 22 };
 export const OTHER_GAPS: Gaps = { four: 230, two: 90 };
 export const FAMILY_NOTICE =
-  "Copyright (c) 2026 Anthony Mercer. PolyForm-Noncommercial-1.0.0. Modern teaching model, not an ancient performance reconstruction.";
+  "Copyright (c) 2026-2027 Anthony Mercer. PolyForm-Noncommercial-1.0.0. Modern teaching model, not an ancient performance reconstruction.";
 export const DEFAULT_FAMILY: FamilyState = {
   current: { ...RATIO_GAPS },
   reference: { ...RATIO_GAPS },
